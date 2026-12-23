@@ -35,11 +35,9 @@ function paragraphs(text) {
 }
 
 function show(quote) {
-  const quotes = store.all();
   currentId = quote?.id ?? null;
   stage.hidden = !quote;
   $('#empty').hidden = Boolean(quote);
-  $('#count').textContent = quote ? `${quotes.findIndex(({ id }) => id === currentId) + 1} of ${quotes.length}` : '';
   if (!quote) return;
 
   localStorage.setItem('newtab-quote-last', quote.id);
@@ -204,7 +202,7 @@ document.addEventListener('keydown', (event) => {
   if (document.querySelector('dialog[open], [popover]:popover-open')) return;
   const key = event.key.toLowerCase();
   // Space on a focused control belongs to that control.
-  const action = { n: turn, a: openEditor, l: openLibrary, ' ': event.target === document.body && turn }[key];
+  const action = { r: turn, a: openEditor, l: openLibrary, ' ': event.target === document.body && turn }[key];
   if (!action) return;
   event.preventDefault();
   action();

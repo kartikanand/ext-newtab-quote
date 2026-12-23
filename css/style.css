@@ -29,7 +29,7 @@ h1, h2, p, figure, blockquote, ul { margin: 0; }
 
 body {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   min-block-size: 100dvh;
   margin: 0;
   padding: var(--edge);
@@ -44,6 +44,7 @@ body {
 [data-popup] #import { display: none; }
 
 button, input, textarea { font: inherit; color: inherit; }
+cite, small { font-style: normal; }
 
 button {
   padding: 0.35rem 0;
@@ -69,19 +70,6 @@ button {
 }
 
 /* ---- The page ---- */
-
-.head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-block-end: 0.6rem;
-  border-block-end: 1px solid var(--rule);
-  color: var(--faint);
-  font-style: italic;
-
-  & h1 { font-size: 1rem; font-weight: 400; }
-  & p { font-variant-numeric: oldstyle-nums; }
-}
 
 main {
   display: grid;
@@ -130,7 +118,7 @@ main {
 
 kbd {
   margin-inline-start: 0.2em;
-  font: 0.75em ui-monospace, Menlo, monospace;
+  font: 0.75em var(--serif);
   color: var(--faint);
 
   @media (hover: none) { display: none; }
@@ -184,7 +172,7 @@ dialog {
 
   &::backdrop { background: rgb(15 12 20 / 0.4); }
 
-  & h2 { font-size: 1.5rem; font-weight: 400; font-style: italic; }
+  & h2 { font-size: 1.5rem; font-weight: 400; }
 }
 
 #library {
@@ -251,7 +239,7 @@ input:not([type="radio"]), textarea {
   white-space: pre-line;
 }
 
-.entry-author { color: var(--faint); font-style: italic; }
+.entry-author { color: var(--faint); }
 
 .entry-actions {
   display: flex;
@@ -271,7 +259,7 @@ input:not([type="radio"]), textarea {
   & label { display: grid; gap: 0.35rem; grid-template-columns: auto 1fr; align-items: baseline; }
   & label > :is(input, textarea) { grid-column: 1 / -1; }
   & textarea { resize: vertical; }
-  & small { color: var(--faint); font-style: italic; }
+  & small { color: var(--faint); }
 }
 
 #editor-error:empty { position: absolute; }

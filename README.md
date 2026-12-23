@@ -31,7 +31,7 @@ button opens the same page as a popup.
 
 | Action | Key |
 | --- | --- |
-| Another quote | <kbd>N</kbd> or <kbd>Space</kbd> |
+| Random quote | <kbd>R</kbd> or <kbd>Space</kbd> |
 | Add a quote | <kbd>A</kbd> |
 | Library: search, edit, delete, import, export | <kbd>L</kbd> |
 

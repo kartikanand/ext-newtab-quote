@@ -14,12 +14,8 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="head">
-    <h1>Commonplace</h1>
-    <p id="count"></p>
-  </header>
-
   <main>
+    <h1 class="visually-hidden">New Tab Quote</h1>
     <figure id="stage" hidden aria-live="polite">
       <blockquote id="text"></blockquote>
       <figcaption id="byline">— <cite id="author"></cite></figcaption>
@@ -29,7 +25,7 @@
   </main>
 
   <nav class="commands" aria-label="Quote actions">
-    <button type="button" id="next" aria-keyshortcuts="n Space">Another <kbd>N</kbd></button>
+    <button type="button" id="next" aria-keyshortcuts="r Space">Random <kbd>R</kbd></button>
     <button type="button" id="add" aria-keyshortcuts="a">Add <kbd>A</kbd></button>
     <button type="button" id="open-library" aria-keyshortcuts="l">Library <kbd>L</kbd></button>
     <button type="button" popovertarget="papers">Paper</button>

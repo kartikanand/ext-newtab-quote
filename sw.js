@@ -1,6 +1,6 @@
 // Offline support for the web version: answer from cache at once, like a new
 // tab should, then refresh the cache for next time.
-const CACHE = 'newtab-quote-v2';
+const CACHE = 'newtab-quote-v3';
 const FILES = [
   './', 'css/style.css', 'js/boot.js', 'js/app.js', 'js/store.js', 'js/quotes.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon192.png',
