@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="14" fill="#dbc4f0"/>
+  <path id="mark" fill="#1d1a22" d="M57 33C37 40 26 55 26 74c0 13 7 21 17 21 9 0 16-7 16-16s-6-15-14-15h-3c1-10 7-19 19-24Z"/>
+  <use href="#mark" x="43"/>
+</svg>

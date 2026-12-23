@@ -1,12 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Tab Quote Extension</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A quiet new tab page: one quote at a time, from your own collection.">
+  <title>New Tab</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="head">
+    <h1>Commonplace</h1>
+    <p id="count"></p>
+  </header>
+
+  <main>
+    <figure id="stage" hidden aria-live="polite">
+      <blockquote id="text"></blockquote>
+      <figcaption id="byline">— <cite id="author"></cite></figcaption>
+    </figure>
+    <p id="empty" hidden>The page is blank. Add a quote, or restore the samples from the library.</p>
+    <noscript><p>This page needs JavaScript to choose a quote.</p></noscript>
+  </main>
+
+  <nav class="commands" aria-label="Quote actions">
+    <button type="button" id="next" aria-keyshortcuts="n Space">Another <kbd>N</kbd></button>
+    <button type="button" id="add" aria-keyshortcuts="a">Add <kbd>A</kbd></button>
+    <button type="button" id="open-library" aria-keyshortcuts="l">Library <kbd>L</kbd></button>
+    <button type="button" popovertarget="papers">Paper</button>
+  </nav>
+
+  <fieldset id="papers" popover>
+    <legend class="visually-hidden">Paper colour</legend>
+    <label data-paper="lavender"><input type="radio" name="paper" value="lavender"> Lavender</label>
+    <label data-paper="aqua"><input type="radio" name="paper" value="aqua"> Aqua</label>
+    <label data-paper="periwinkle"><input type="radio" name="paper" value="periwinkle"> Periwinkle</label>
+    <label data-paper="sage"><input type="radio" name="paper" value="sage"> Sage</label>
+    <label data-paper="plain"><input type="radio" name="paper" value="plain"> Plain</label>
+  </fieldset>
+
+  <dialog id="library" aria-labelledby="library-title" closedby="any" autofocus>
+    <div class="sheet-head">
+      <h2 id="library-title">Library</h2>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <input type="search" id="search" placeholder="Search words or authors" aria-label="Search quotes">
+    <ul id="list"></ul>
+    <p id="no-match" hidden>No quotes match.</p>
+    <p class="status" role="status"><span id="status-text"></span> <button type="button" id="undo" hidden>Undo</button></p>
+    <div class="sheet-foot">
+      <button type="button" id="import">Import</button>
+      <button type="button" id="export">Export</button>
+      <button type="button" id="restore">Restore samples</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </dialog>
+
+  <template id="entry">
+    <li>
+      <p class="entry-text"></p>
+      <p class="entry-author"></p>
+      <div class="entry-actions">
+        <button type="button" value="show">Show</button>
+        <button type="button" value="edit">Edit</button>
+        <button type="button" value="delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form method="dialog">
+      <h2 id="editor-title">New quote</h2>
+      <label>Quote
+        <textarea name="text" rows="6" maxlength="2000" required autofocus></textarea>
+      </label>
+      <label>Author <small>optional</small>
+        <input name="author" maxlength="120" autocomplete="off">
+      </label>
+      <p id="editor-error" role="alert"></p>
+      <div class="form-actions">
+        <button value="save" class="primary">Save</button>
+        <button value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
 </html>
